@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موسيقاتي | عالم الموسيقى</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --accent: #c9a84c;
+  --accent2: #e8c76a;
+  --accent3: #f5dfa0;
+  --deep: #0d0f1a;
+  --deep2: #131625;
+  --deep3: #1b1f33;
+  --deep4: #242840;
+  --white: #f0ede8;
+  --gray: #8a8fa8;
+  --border: rgba(201,168,76,0.18);
+  --border-sub: rgba(255,255,255,0.06);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: var(--deep);
+  color: var(--white);
+  direction: rtl;
+  overflow-x: hidden;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--deep); }
+::-webkit-scrollbar-thumb { background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 3px; }
+
+/* ===== NOISE OVERLAY ===== */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:9999;
+  opacity:.35;
+}
+
+/* ===== HEADER ===== */
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 0 60px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(13,15,26,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(201,168,76,0.25);
+  transition: all .3s;
+}
+header.scrolled { height:64px; background: rgba(10,12,22,0.99); }
+
+.logo {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--white);
+}
+.logo span { color: var(--accent); }
+.logo-icon {
+  width: 38px; height: 38px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 10px;
+  display: flex; align-items:center; justify-content:center;
+  font-size: 18px;
+}
+
+nav { display:flex; align-items:center; gap: 6px; }
+nav a {
+  color: rgba(245,245,240,0.7);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: all .25s;
+  position: relative;
+}
+nav a:hover { color: var(--white); background: rgba(255,255,255,0.06); }
+nav a.active { color: var(--accent); }
+
+.nav-cta {
+  background: var(--accent) !important;
+  color: var(--deep) !important;
+  padding: 9px 20px !important;
+}
+.nav-cta:hover { background: var(--accent3) !important; color: var(--deep) !important; transform: translateY(-1px); }
+
+/* ===== HERO ===== */
+.hero {
+  height: 100vh;
+  min-height: 700px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=1800') center/cover no-repeat;
+  transform: scale(1.08);
+  animation: heroZoom 20s ease-in-out infinite alternate;
+}
+@keyframes heroZoom { from { transform:scale(1.08); } to { transform:scale(1.0); } }
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,0,0,0.92) 0%, rgba(201,168,76,0.1) 50%, rgba(0,0,0,0.88) 100%);
+}
+
+.hero-grid-lines {
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 900px;
+  padding: 40px;
+  animation: heroFadeUp 1.2s ease forwards;
+}
+@keyframes heroFadeUp {
+  from { opacity:0; transform:translateY(50px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(201,168,76,0.12);
+  border: 1px solid rgba(201,168,76,0.35);
+  color: var(--accent2);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 8px 20px;
+  border-radius: 50px;
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 7vw, 88px);
+  font-weight: 900;
+  line-height: 1.05;
+  margin-bottom: 22px;
+  letter-spacing: -2px;
+}
+.hero h1 em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--accent), var(--accent3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  font-size: 20px;
+  color: rgba(245,245,240,0.75);
+  max-width: 600px;
+  margin: 0 auto 38px;
+  line-height: 1.7;
+}
+
+.hero-btns { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+.btn-primary {
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  color: white;
+  padding: 16px 38px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 17px;
+  transition: all .3s;
+  display: flex; align-items:center; gap:8px;
+}
+.btn-primary:hover { background:var(--accent3); color:var(--deep); transform:translateY(-3px); box-shadow:0 12px 35px rgba(201,168,76,0.45); }
+
+.btn-outline {
+  background: transparent;
+  color: white;
+  padding: 16px 38px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 17px;
+  border: 2px solid rgba(255,255,255,0.3);
+  transition: all .3s;
+  display: flex; align-items:center; gap:8px;
+}
+.btn-outline:hover { border-color:white; background:rgba(255,255,255,0.07); }
+
+.hero-scroll {
+  position:absolute;
+  bottom:35px; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  color:rgba(255,255,255,0.4); font-size:12px; letter-spacing:2px;
+  animation: bounce 2s infinite;
+}
+@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(8px);} }
+.hero-scroll i { font-size:20px; }
+
+/* ===== TICKER ===== */
+.ticker {
+  background: linear-gradient(90deg, var(--deep3), var(--deep4));
+  overflow: hidden;
+  padding: 14px 0;
+  position: relative;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.ticker-inner {
+  display:flex;
+  animation: ticker 30s linear infinite;
+  width: max-content;
+}
+.ticker-item {
+  white-space:nowrap;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 0 40px;
+  display:flex; align-items:center; gap:12px;
+  color: var(--accent2);
+}
+.ticker-item::after { content:'●'; opacity:.5; }
+@keyframes ticker { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+/* ===== STATS ===== */
+.stats-section {
+  padding: 80px 60px;
+  background: var(--deep2);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.stats-grid {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+.stat-item {
+  text-align:center;
+  padding: 40px 20px;
+  position:relative;
+  border-left: 1px solid rgba(255,255,255,0.06);
+}
+.stat-item:first-child { border-left:none; }
+.stat-num {
+  font-size: 56px;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--accent), var(--accent3));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  line-height:1;
+  margin-bottom:8px;
+}
+.stat-label { font-size:15px; color:var(--gray); font-weight:500; }
+
+/* ===== SECTION TITLE ===== */
+.section-header {
+  text-align:center;
+  margin-bottom: 60px;
+}
+.section-tag {
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:12px; font-weight:800; letter-spacing:3px;
+  text-transform:uppercase; color:var(--accent);
+  margin-bottom:14px;
+}
+.section-tag::before, .section-tag::after {
+  content:''; display:block; width:30px; height:1px; background:var(--accent);
+}
+.section-header h2 {
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 900;
+  letter-spacing: -1px;
+  color: var(--white);
+  margin-bottom: 14px;
+}
+.section-header p { font-size:17px; color:var(--gray); max-width:550px; margin:auto; }
+
+/* ===== PRODUCTS ===== */
+#products {
+  padding: 100px 40px;
+  background: var(--deep);
+}
+.products-grid {
+  max-width: 1300px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.products-grid .card:nth-child(1) { grid-column: span 2; }
+
+.card {
+  background: var(--deep3);
+  border-radius: 20px;
+  overflow:hidden;
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: all .4s cubic-bezier(.25,.8,.25,1);
+  position:relative;
+  cursor:pointer;
+}
+.card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(201,168,76,0.35);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(201,168,76,0.09);
+}
+
+.card-img {
+  position:relative; overflow:hidden;
+  height: 220px;
+}
+.products-grid .card:nth-child(1) .card-img { height:280px; }
+
+.card-img img {
+  width:100%; height:100%;
+  object-fit:cover;
+  transition: transform .6s ease;
+}
+.card:hover .card-img img { transform:scale(1.08); }
+
+.card-img-overlay {
+  position:absolute; inset:0;
+  background: linear-gradient(to top, rgba(8,8,8,0.9) 0%, transparent 60%);
+}
+
+.card-badge {
+  position:absolute; top:16px; right:16px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  color: white;
+  font-size:11px; font-weight:800;
+  letter-spacing:1px;
+  padding: 5px 12px;
+  border-radius:6px;
+}
+
+.card-body { padding: 24px; }
+.card-body h3 { font-size:20px; font-weight:800; color:var(--white); margin-bottom:8px; }
+.card-body p { font-size:14px; color:var(--gray); line-height:1.7; margin-bottom:18px; }
+
+.card-footer {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 24px;
+  border-top:1px solid rgba(255,255,255,0.05);
+}
+.card-price { font-size:16px; font-weight:700; color:var(--accent); }
+.card-btn {
+  background: rgba(201,168,76,0.1);
+  color: var(--accent);
+  border:1px solid rgba(201,168,76,0.25);
+  padding:8px 18px;
+  border-radius:8px;
+  font-size:13px; font-weight:700;
+  cursor:pointer; transition:all .25s;
+  text-decoration:none;
+}
+.card-btn:hover { background:var(--accent); color:white; border-color:var(--accent); }
+
+/* ===== FEATURED / SPOTLIGHT ===== */
+#spotlight {
+  padding: 100px 40px;
+  background: var(--deep2);
+  position:relative; overflow:hidden;
+}
+#spotlight::before {
+  content:'';
+  position:absolute; top:-200px; left:50%; transform:translateX(-50%);
+  width:600px; height:600px;
+  background:radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+  pointer-events:none;
+}
+.spotlight-grid {
+  max-width:1200px; margin:auto;
+  display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;
+}
+.spotlight-img {
+  border-radius:24px; overflow:hidden;
+  position:relative;
+  aspect-ratio:4/3;
+}
+.spotlight-img img { width:100%; height:100%; object-fit:cover; }
+.spotlight-img-frame {
+  position:absolute; inset:-12px;
+  border:2px solid rgba(201,168,76,0.22);
+  border-radius:32px;
+  pointer-events:none;
+}
+.spotlight-label {
+  font-size:11px; font-weight:800; letter-spacing:3px;
+  text-transform:uppercase; color:var(--accent);
+  margin-bottom:16px;
+}
+.spotlight-title {
+  font-size: clamp(28px,3.5vw,48px);
+  font-weight:900; line-height:1.1;
+  margin-bottom:20px;
+  letter-spacing:-1px;
+}
+.spotlight-desc { font-size:16px; color:var(--gray); line-height:1.8; margin-bottom:32px; }
+.feature-list { list-style:none; margin-bottom:36px; }
+.feature-list li {
+  display:flex; align-items:center; gap:12px;
+  font-size:15px; color:var(--white);
+  padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.feature-list li i { color:var(--accent); width:20px; }
+
+/* ===== BRANDS ===== */
+#brands {
+  padding: 70px 40px;
+  background: var(--deep);
+  border-top:1px solid rgba(255,255,255,0.04);
+  border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.brands-row {
+  max-width:1000px; margin:auto;
+  display:flex; align-items:center; justify-content:center;
+  gap:50px; flex-wrap:wrap;
+}
+.brand-item {
+  font-size:22px; font-weight:900;
+  color:rgba(255,255,255,0.18);
+  letter-spacing:2px;
+  text-transform:uppercase;
+  transition:.3s;
+}
+.brand-item:hover { color:var(--accent3); }
+
+/* ===== GIFTS ===== */
+#gifts {
+  padding:100px 40px;
+  background: var(--deep2);
+}
+.gifts-grid {
+  max-width:1100px; margin:auto;
+  display:grid; grid-template-columns:repeat(3, 1fr);
+  gap:24px;
+}
+.gift-card {
+  background:var(--deep3);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:20px; overflow:hidden;
+  transition:all .4s;
+  text-align:center;
+  position:relative;
+}
+.gift-card:hover { transform:translateY(-8px); border-color:rgba(201,168,76,0.4); box-shadow:0 20px 50px rgba(201,168,76,0.1); }
+.gift-card-img { height:180px; overflow:hidden; }
+.gift-card-img img { width:100%; height:100%; object-fit:cover; transition:.5s; }
+.gift-card:hover .gift-card-img img { transform:scale(1.1); }
+.gift-card-body { padding:24px; }
+.gift-card-body h3 { font-size:19px; font-weight:800; color:var(--accent); margin-bottom:8px; }
+.gift-card-body p { font-size:14px; color:var(--gray); margin-bottom:16px; }
+.gift-tag {
+  display:inline-block;
+  background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.28);
+  color:var(--accent); font-size:12px; font-weight:700;
+  padding:5px 14px; border-radius:50px;
+}
+
+/* ===== OFFERS ===== */
+#offers {
+  padding:100px 40px;
+  background:var(--deep);
+  position:relative; overflow:hidden;
+}
+.offers-grid {
+  max-width:1100px; margin:auto;
+  display:grid; grid-template-columns:1fr 1fr; gap:24px;
+}
+.offer-card {
+  background:linear-gradient(135deg, var(--deep3), rgba(201,168,76,0.07));
+  border:1px solid rgba(201,168,76,0.18);
+  border-radius:20px; overflow:hidden;
+  display:flex; gap:0;
+  transition:all .4s;
+}
+.offer-card:hover { transform:translateY(-6px); box-shadow:0 20px 50px rgba(201,168,76,0.12); border-color:rgba(201,168,76,0.45); }
+.offer-card-img { width:180px; flex-shrink:0; overflow:hidden; }
+.offer-card-img img { width:100%; height:100%; object-fit:cover; transition:.5s; }
+.offer-card:hover .offer-card-img img { transform:scale(1.1); }
+.offer-card-body { padding:28px; display:flex; flex-direction:column; justify-content:center; }
+.offer-discount {
+  font-size:40px; font-weight:900;
+  color:var(--accent); line-height:1;
+  margin-bottom:8px;
+}
+.offer-card-body h3 { font-size:18px; font-weight:800; margin-bottom:8px; }
+.offer-card-body p { font-size:14px; color:var(--gray); margin-bottom:16px; }
+.offer-timer {
+  display:flex; gap:10px; align-items:center;
+  font-size:13px; color:var(--accent); font-weight:700;
+}
+
+/* ===== LESSONS ===== */
+#lessons {
+  padding:100px 40px;
+  background:var(--deep2);
+  position:relative;
+}
+.lessons-bg {
+  position:absolute; inset:0;
+  background:url('https://images.unsplash.com/photo-1507838153414-b4b713384a76?q=80&w=1600') center/cover;
+  opacity:.06;
+}
+.lessons-content { position:relative; z-index:2; max-width:1100px; margin:auto; }
+.lessons-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+  margin-top:60px;
+}
+.lesson-card {
+  background:rgba(27,31,51,0.92);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:20px; padding:32px;
+  text-align:center;
+  transition:all .4s;
+  backdrop-filter:blur(10px);
+}
+.lesson-card:hover { transform:translateY(-6px); border-color:rgba(201,168,76,0.25); }
+.lesson-icon {
+  width:64px; height:64px;
+  background:rgba(201,168,76,0.09); border:2px solid rgba(201,168,76,0.22);
+  border-radius:18px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:28px;
+  margin:0 auto 20px;
+}
+.lesson-card h3 { font-size:19px; font-weight:800; margin-bottom:10px; }
+.lesson-card p { font-size:14px; color:var(--gray); line-height:1.7; margin-bottom:20px; }
+.lesson-price { font-size:22px; font-weight:900; color:var(--accent); }
+.lesson-price span { font-size:13px; font-weight:500; color:var(--gray); }
+
+/* ===== TESTIMONIALS ===== */
+#testimonials {
+  padding:100px 40px;
+  background:var(--deep);
+}
+.testimonials-grid {
+  max-width:1100px; margin:auto;
+  display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+}
+.testimonial-card {
+  background:var(--deep3);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:20px; padding:32px;
+  transition:all .4s;
+}
+.testimonial-card:hover { transform:translateY(-4px); border-color:rgba(201,168,76,0.18); }
+.stars { color:var(--accent); font-size:14px; margin-bottom:16px; }
+.testimonial-text { font-size:15px; color:rgba(245,245,240,0.8); line-height:1.8; margin-bottom:24px; font-style:italic; }
+.testimonial-author { display:flex; align-items:center; gap:14px; }
+.author-avatar {
+  width:46px; height:46px; border-radius:50%;
+  background:linear-gradient(135deg, var(--accent), var(--accent2));
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px; font-weight:800;
+}
+.author-name { font-size:15px; font-weight:700; }
+.author-role { font-size:12px; color:var(--gray); }
+
+/* ===== ABOUT ===== */
+#about {
+  padding:100px 40px;
+  background:var(--deep2);
+}
+.about-grid {
+  max-width:1100px; margin:auto;
+  display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center;
+}
+.about-text .section-header { text-align:right; }
+.about-desc { font-size:17px; color:var(--gray); line-height:1.9; margin-bottom:36px; }
+.about-values { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.value-item {
+  padding:20px;
+  background:var(--deep3);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:14px;
+  transition:.3s;
+}
+.value-item:hover { border-color:rgba(201,168,76,0.25); }
+.value-item i { color:var(--accent); font-size:22px; margin-bottom:10px; display:block; }
+.value-item h4 { font-size:15px; font-weight:800; margin-bottom:4px; }
+.value-item p { font-size:13px; color:var(--gray); }
+.about-visual {
+  position:relative;
+}
+.about-img-main {
+  border-radius:20px; overflow:hidden;
+  aspect-ratio:4/5;
+}
+.about-img-main img { width:100%; height:100%; object-fit:cover; }
+.about-img-float {
+  position:absolute; bottom:-20px; right:-20px;
+  width:160px; border-radius:16px; overflow:hidden;
+  border:4px solid var(--deep2);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+.about-img-float img { width:100%; display:block; }
+
+/* ===== CONTACT ===== */
+#contact {
+  padding:100px 40px;
+  background:var(--deep);
+  position:relative; overflow:hidden;
+}
+#contact::before {
+  content:''; position:absolute; bottom:-200px; left:-100px;
+  width:500px; height:500px;
+  background:radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+  pointer-events:none;
+}
+.contact-grid {
+  max-width:1100px; margin:auto;
+  display:grid; grid-template-columns:1fr 1fr; gap:60px;
+}
+.contact-info { padding-top:20px; }
+.contact-item {
+  display:flex; align-items:flex-start; gap:16px;
+  padding:20px 0;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.contact-icon {
+  width:46px; height:46px; border-radius:12px;
+  background:rgba(201,168,76,0.09); border:1px solid rgba(201,168,76,0.22);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--accent); font-size:17px; flex-shrink:0;
+}
+.contact-item h4 { font-size:14px; font-weight:800; margin-bottom:4px; }
+.contact-item p { font-size:14px; color:var(--gray); }
+.contact-form { background:var(--deep3); border-radius:24px; padding:40px; border:1px solid rgba(255,255,255,0.06); }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.form-group { margin-bottom:18px; }
+.form-group label { display:block; font-size:13px; font-weight:700; color:var(--gray); margin-bottom:8px; }
+.form-group input, .form-group textarea, .form-group select {
+  width:100%; padding:14px 18px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:12px;
+  color:var(--white); font-size:15px;
+  font-family:'Tajawal',sans-serif;
+  transition:.25s; outline:none;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+  border-color:var(--accent); background:rgba(201,168,76,0.05);
+}
+.form-group textarea { height:130px; resize:vertical; }
+.form-group select option { background:var(--deep3); }
+.submit-btn {
+  width:100%; padding:16px;
+  background:linear-gradient(135deg, var(--accent), var(--accent2));
+  color:var(--deep); border:none;
+  border-radius:12px; font-size:17px; font-weight:800;
+  font-family:'Tajawal',sans-serif;
+  cursor:pointer; transition:all .3s;
+  display:flex; align-items:center; justify-content:center; gap:10px;
+}
+.submit-btn:hover { transform:translateY(-2px); box-shadow:0 12px 35px rgba(201,168,76,0.35); }
+
+/* ===== SOCIAL ===== */
+.social-section {
+  padding:60px 40px;
+  background:var(--deep2);
+  text-align:center;
+  border-top:1px solid rgba(255,255,255,0.04);
+}
+.social-links { display:flex; justify-content:center; gap:16px; margin-top:30px; }
+.social-link {
+  width:54px; height:54px;
+  border-radius:14px;
+  background:var(--deep3); border:1px solid rgba(255,255,255,0.08);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--white); font-size:20px;
+  text-decoration:none; transition:all .3s;
+}
+.social-link:hover { transform:translateY(-4px); background:var(--accent); border-color:var(--accent); box-shadow:0 8px 25px rgba(201,168,76,0.35); }
+
+/* ===== FOOTER ===== */
+footer {
+  background:var(--deep);
+  padding:50px 60px 30px;
+  border-top:1px solid rgba(201,168,76,0.22);
+}
+.footer-grid {
+  max-width:1100px; margin:auto;
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:50px;
+  margin-bottom:50px;
+}
+.footer-brand .logo { font-size:22px; margin-bottom:16px; }
+.footer-brand p { font-size:14px; color:var(--gray); line-height:1.8; }
+.footer-col h4 { font-size:14px; font-weight:800; letter-spacing:1px; margin-bottom:20px; color:var(--white); }
+.footer-col a {
+  display:block; text-decoration:none;
+  font-size:14px; color:var(--gray);
+  margin-bottom:10px; transition:.25s;
+}
+.footer-col a:hover { color:var(--accent); padding-right:4px; }
+.footer-bottom {
+  max-width:1100px; margin:0 auto;
+  border-top:1px solid rgba(255,255,255,0.07);
+  padding-top:24px;
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:13px; color:var(--gray);
+}
+.footer-bottom span { color:var(--accent); }
+
+/* ===== ANIMATIONS ===== */
+.reveal {
+  opacity:0; transform:translateY(30px);
+  transition:all .7s cubic-bezier(.25,.8,.25,1);
+}
+.reveal.visible { opacity:1; transform:translateY(0); }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px) {
+  .products-grid { grid-template-columns:1fr 1fr; }
+  .products-grid .card:nth-child(1) { grid-column:span 2; }
+  .stats-grid { grid-template-columns:repeat(2,1fr); }
+  .footer-grid { grid-template-columns:1fr 1fr; }
+}
+@media(max-width:768px) {
+  header { padding:0 20px; }
+  nav { display:none; }
+  .hero h1 { font-size:36px; }
+  .products-grid, .gifts-grid, .lessons-grid, .testimonials-grid, .offers-grid { grid-template-columns:1fr; }
+  .products-grid .card:nth-child(1) { grid-column:span 1; }
+  .spotlight-grid, .about-grid, .contact-grid { grid-template-columns:1fr; }
+  .stats-grid { grid-template-columns:repeat(2,1fr); }
+  .footer-grid { grid-template-columns:1fr; }
+  header { height:64px; }
+  #products, #gifts, #offers, #lessons, #testimonials, #about, #contact { padding:70px 20px; }
+}
+
+/* ===== MOBILE MENU ===== */
+.menu-toggle {
+  display:none;
+  background:none; border:none;
+  color:white; font-size:24px; cursor:pointer;
+}
+@media(max-width:768px) { .menu-toggle { display:block; } }
+.mobile-menu {
+  display:none;
+  position:fixed; inset:0;
+  background:rgba(13,15,26,0.98);
+  backdrop-filter:blur(20px);
+  z-index:2000;
+  flex-direction:column; align-items:center; justify-content:center;
+  gap:30px;
+}
+.mobile-menu.open { display:flex; }
+.mobile-menu a { color:white; text-decoration:none; font-size:28px; font-weight:800; transition:.25s; }
+.mobile-menu a:hover { color:var(--accent); }
+.mobile-close {
+  position:absolute; top:24px; left:24px;
+  background:none; border:none; color:white; font-size:28px; cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()"><i class="fas fa-times"></i></button>
+  <a href="#home" onclick="toggleMenu()">الرئيسية</a>
+  <a href="#products" onclick="toggleMenu()">المنتجات</a>
+  <a href="#gifts" onclick="toggleMenu()">الهدايا</a>
+  <a href="#offers" onclick="toggleMenu()">العروض</a>
+  <a href="#lessons" onclick="toggleMenu()">دروس</a>
+  <a href="#about" onclick="toggleMenu()">من نحن</a>
+  <a href="#contact" onclick="toggleMenu()">تواصل معنا</a>
+</div>
+
+<!-- Header -->
+<header id="mainHeader">
+  <div class="logo">
+    <div class="logo-icon">🎵</div>
+    موسيقا<span>تي</span>
+  </div>
+  <nav>
+    <a href="#home">الرئيسية</a>
+    <a href="#products">المنتجات</a>
+    <a href="#gifts">الهدايا</a>
+    <a href="#offers">العروض</a>
+    <a href="#lessons">دروس</a>
+    <a href="#about">من نحن</a>
+    <a href="#contact" class="nav-cta">تواصل معنا</a>
+  </nav>
+  <button class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><i class="fas fa-music"></i> الوجهة الأولى للآلات الموسيقية</div>
+    <h1>عالم <em>الموسيقى</em><br>يبدأ من هنا</h1>
+    <p>اكتشف أكبر تشكيلة من الآلات الموسيقية ومعدات الاستديو الاحترافية بأفضل الأسعار والجودة العالية.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary"><i class="fas fa-guitar"></i> تصفح المنتجات</a>
+      <a href="#lessons" class="btn-outline"><i class="fas fa-play-circle"></i> دروس موسيقية</a>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>اكتشف المزيد</span><i class="fas fa-chevron-down"></i></div>
+</section>
+
+<!-- Ticker -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <div class="ticker-item">🎸 قيثارات احترافية</div>
+    <div class="ticker-item">🎹 بيانو كلاسيكي</div>
+    <div class="ticker-item">🥁 طبول وإيقاعات</div>
+    <div class="ticker-item">🪕 عود أصيل</div>
+    <div class="ticker-item">🎙️ معدات استديو</div>
+    <div class="ticker-item">🎓 دروس احترافية</div>
+    <div class="ticker-item">🎁 هدايا موسيقية</div>
+    <div class="ticker-item">🔥 خصومات حصرية</div>
+    <div class="ticker-item">🎸 قيثارات احترافية</div>
+    <div class="ticker-item">🎹 بيانو كلاسيكي</div>
+    <div class="ticker-item">🥁 طبول وإيقاعات</div>
+    <div class="ticker-item">🪕 عود أصيل</div>
+    <div class="ticker-item">🎙️ معدات استديو</div>
+    <div class="ticker-item">🎓 دروس احترافية</div>
+    <div class="ticker-item">🎁 هدايا موسيقية</div>
+    <div class="ticker-item">🔥 خصومات حصرية</div>
+  </div>
+</div>
+
+<!-- Stats -->
+<section class="stats-section reveal">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-num" data-target="5000">0</div>
+      <div class="stat-label">منتج متاح</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-target="12000">0</div>
+      <div class="stat-label">عميل سعيد</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-target="15">0</div>
+      <div class="stat-label">سنة خبرة</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-target="98">0</div>
+      <div class="stat-label">٪ رضا العملاء</div>
+    </div>
+  </div>
+</section>
+
+<!-- Products -->
+<section id="products">
+  <div class="section-header reveal">
+    <div class="section-tag">منتجاتنا</div>
+    <h2>أفضل الآلات الموسيقية</h2>
+    <p>تشكيلة واسعة من الآلات العالمية والشرقية لكل مستوى</p>
+  </div>
+  <div class="products-grid">
+    <div class="card reveal">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=1200" alt="قيثارات">
+        <div class="card-img-overlay"></div>
+        <span class="card-badge">الأكثر مبيعاً</span>
+      </div>
+      <div class="card-body">
+        <h3>القيثارات الاحترافية</h3>
+        <p>أفضل أنواع القيثارات الكلاسيكية والكهربائية من ماركات عالمية مثل Fender وGibson وYamaha. مناسبة للمبتدئين والمحترفين.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-price">يبدأ من 250 دينار</span>
+        <a href="#contact" class="card-btn">استفسر الآن</a>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?q=80&w=800" alt="بيانو">
+        <div class="card-img-overlay"></div>
+      </div>
+      <div class="card-body">
+        <h3>البيانو الاحترافي</h3>
+        <p>بيانو رقمي وكلاسيكي بجودة صوت استثنائية.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-price">يبدأ من 800 دينار</span>
+        <a href="#contact" class="card-btn">استفسر الآن</a>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1514119412350-e174d90d280e?q=80&w=800" alt="درمز">
+        <div class="card-img-overlay"></div>
+      </div>
+      <div class="card-body">
+        <h3>الدرمز والطبول</h3>
+        <p>معدات إيقاعية احترافية لكل الأنواع الموسيقية.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-price">يبدأ من 400 دينار</span>
+        <a href="#contact" class="card-btn">استفسر الآن</a>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=800" alt="عود">
+        <div class="card-img-overlay"></div>
+        <span class="card-badge" style="background:var(--accent);color:#0d0f1a;">حصري</span>
+      </div>
+      <div class="card-body">
+        <h3>العود الشرقي الأصيل</h3>
+        <p>أعواد مصنوعة يدوياً لمحبي الموسيقى العربية الأصيلة.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-price">يبدأ من 180 دينار</span>
+        <a href="#contact" class="card-btn">استفسر الآن</a>
+      </div>
+    </div>
+
+    <div class="card reveal">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=800" alt="معدات استديو">
+        <div class="card-img-overlay"></div>
+      </div>
+      <div class="card-body">
+        <h3>معدات الاستديو</h3>
+        <p>مايكروفونات وسماعات ومكسرات بجودة تسجيل عالية.</p>
+      </div>
+      <div class="card-footer">
+        <span class="card-price">يبدأ من 120 دينار</span>
+        <a href="#contact" class="card-btn">استفسر الآن</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Spotlight -->
+<section id="spotlight">
+  <div class="spotlight-grid">
+    <div class="spotlight-img reveal">
+      <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?q=80&w=900" alt="معدات">
+      <div class="spotlight-img-frame"></div>
+    </div>
+    <div class="reveal">
+      <div class="spotlight-label">ما يميزنا</div>
+      <h2 class="spotlight-title">لماذا تختار<br><em style="color:var(--accent);font-style:normal;">موسيقاتي؟</em></h2>
+      <p class="spotlight-desc">نقدم لك تجربة تسوق موسيقية لا مثيل لها، بجودة مضمونة وخدمة عملاء احترافية على مدار الساعة.</p>
+      <ul class="feature-list">
+        <li><i class="fas fa-check-circle"></i> ضمان عام على جميع المنتجات</li>
+        <li><i class="fas fa-truck"></i> توصيل سريع لجميع أنحاء المملكة</li>
+        <li><i class="fas fa-headset"></i> دعم فني متخصص 24/7</li>
+        <li><i class="fas fa-exchange-alt"></i> سياسة استرجاع مرنة 30 يوم</li>
+        <li><i class="fas fa-tag"></i> أفضل الأسعار مضمونة</li>
+      </ul>
+      <a href="#products" class="btn-primary" style="display:inline-flex; width:fit-content;"><i class="fas fa-shopping-bag"></i> تسوق الآن</a>
+    </div>
+  </div>
+</section>
+
+<!-- Brands -->
+<section id="brands">
+  <div class="section-header reveal">
+    <div class="section-tag">شركاؤنا</div>
+    <h2>أشهر العلامات التجارية</h2>
+  </div>
+  <div class="brands-row reveal">
+    <span class="brand-item">YAMAHA</span>
+    <span class="brand-item">FENDER</span>
+    <span class="brand-item">GIBSON</span>
+    <span class="brand-item">ROLAND</span>
+    <span class="brand-item">SHURE</span>
+    <span class="brand-item">BOSS</span>
+    <span class="brand-item">KORG</span>
+  </div>
+</section>
+
+<!-- Gifts -->
+<section id="gifts">
+  <div class="section-header reveal">
+    <div class="section-tag">الهدايا</div>
+    <h2>قسم الهدايا الموسيقية</h2>
+    <p>اختر الهدية المثالية لمحبي الموسيقى في حياتك</p>
+  </div>
+  <div class="gifts-grid">
+    <div class="gift-card reveal">
+      <div class="gift-card-img"><img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?q=80&w=800" alt="إكسسوارات"></div>
+      <div class="gift-card-body">
+        <h3>إكسسوارات موسيقية</h3>
+        <p>هدايا مميزة لعشاق الموسيقى من أوتار ومنتقيات ومستلزمات.</p>
+        <span class="gift-tag">هدية مضمونة</span>
+      </div>
+    </div>
+    <div class="gift-card reveal">
+      <div class="gift-card-img"><img src="https://images.unsplash.com/photo-1516280030429-27679b3dc9cf?q=80&w=800" alt="كوبونات"></div>
+      <div class="gift-card-body">
+        <h3>كوبونات الشراء</h3>
+        <p>بطاقات هدايا وكوبونات حصرية تناسب كل الميزانيات.</p>
+        <span class="gift-tag">مرن وسهل</span>
+      </div>
+    </div>
+    <div class="gift-card reveal">
+      <div class="gift-card-img"><img src="https://images.unsplash.com/photo-1501612780327-45045538702b?q=80&w=800" alt="باقات هدايا"></div>
+      <div class="gift-card-body">
+        <h3>باقات الهدايا</h3>
+        <p>باقات متكاملة بتغليف فاخر لمناسبات خاصة وأعياد ميلاد.</p>
+        <span class="gift-tag">تغليف مجاني</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Offers -->
+<section id="offers">
+  <div class="section-header reveal">
+    <div class="section-tag">العروض</div>
+    <h2>العروض والتخفيضات الحصرية</h2>
+    <p>فرص ذهبية لا تعوض على أفضل الآلات الموسيقية</p>
+  </div>
+  <div class="offers-grid">
+    <div class="offer-card reveal">
+      <div class="offer-card-img"><img src="https://images.unsplash.com/photo-1501612780327-45045538702b?q=80&w=600" alt="خصومات الصيف"></div>
+      <div class="offer-card-body">
+        <div class="offer-discount">40%</div>
+        <h3>خصومات الصيف الكبرى</h3>
+        <p>تخفيضات ضخمة على جميع الآلات الموسيقية لفترة محدودة.</p>
+        <div class="offer-timer"><i class="fas fa-clock"></i> ينتهي خلال 3 أيام</div>
+      </div>
+    </div>
+    <div class="offer-card reveal">
+      <div class="offer-card-img"><img src="https://images.unsplash.com/photo-1516280030429-27679b3dc9cf?q=80&w=600" alt="باقات حصرية"></div>
+      <div class="offer-card-body">
+        <div class="offer-discount">-25%</div>
+        <h3>الباقات الاحترافية</h3>
+        <p>احصل على معدات كاملة بسعر الجملة ووفر أكثر.</p>
+        <div class="offer-timer"><i class="fas fa-clock"></i> عرض دائم</div>
+      </div>
+    </div>
+    <div class="offer-card reveal">
+      <div class="offer-card-img"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=600" alt="معدات استديو"></div>
+      <div class="offer-card-body">
+        <div class="offer-discount">مجاناً</div>
+        <h3>توصيل مجاني</h3>
+        <p>توصيل مجاني على جميع الطلبات فوق 100 دينار.</p>
+        <div class="offer-timer"><i class="fas fa-truck"></i> متوفر الآن</div>
+      </div>
+    </div>
+    <div class="offer-card reveal">
+      <div class="offer-card-img"><img src="https://images.unsplash.com/photo-1514119412350-e174d90d280e?q=80&w=600" alt="تقسيط"></div>
+      <div class="offer-card-body">
+        <div class="offer-discount">0%</div>
+        <h3>تقسيط بدون فوائد</h3>
+        <p>اشترِ الآن وقسّط على 12 شهراً بدون أي فوائد.</p>
+        <div class="offer-timer"><i class="fas fa-credit-card"></i> تقسيط متاح</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lessons -->
+<section id="lessons">
+  <div class="lessons-bg"></div>
+  <div class="lessons-content">
+    <div class="section-header reveal">
+      <div class="section-tag">التعليم الموسيقي</div>
+      <h2>دروس موسيقية احترافية</h2>
+      <p>تعلم من أفضل المدربين المعتمدين، أونلاين وأوفلاين</p>
+    </div>
+    <div class="lessons-grid">
+      <div class="lesson-card reveal">
+        <div class="lesson-icon">🎸</div>
+        <h3>دروس قيثارة</h3>
+        <p>من الصفر إلى الاحتراف، تقنيات عالمية مع مدربين معتمدين.</p>
+        <div class="lesson-price">25 دينار <span>/ ساعة</span></div>
+      </div>
+      <div class="lesson-card reveal">
+        <div class="lesson-icon">🎹</div>
+        <h3>دروس بيانو</h3>
+        <p>تعلم العزف على البيانو من مبتدئ إلى متقدم بأسلوب ممتع.</p>
+        <div class="lesson-price">30 دينار <span>/ ساعة</span></div>
+      </div>
+      <div class="lesson-card reveal">
+        <div class="lesson-icon">🪕</div>
+        <h3>دروس عود</h3>
+        <p>تراث موسيقي عربي أصيل مع أساتذة متخصصين.</p>
+        <div class="lesson-price">25 دينار <span>/ ساعة</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials">
+  <div class="section-header reveal">
+    <div class="section-tag">آراء العملاء</div>
+    <h2>ماذا يقول عملاؤنا</h2>
+    <p>آلاف العملاء الراضين يثقون بموسيقاتي</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">خدمة ممتازة وجودة لا تُقارن. اشتريت قيثارة Fender وكانت التجربة رائعة من البداية للنهاية.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">أ</div>
+        <div><div class="author-name">أحمد الشمري</div><div class="author-role">عازف قيثارة محترف</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">أفضل متجر موسيقي في المنطقة. التوصيل كان سريعاً والمنتج وصل بحالة ممتازة.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">س</div>
+        <div><div class="author-name">سارة العمري</div><div class="author-role">طالبة موسيقى</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">الدروس الموسيقية غيّرت حياتي! المدرب محترف جداً وطريقة التعليم سهلة ومشوقة.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">م</div>
+        <div><div class="author-name">محمد الزيد</div><div class="author-role">هاوي موسيقى</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="section-header reveal" style="text-align:right; margin-bottom:30px;">
+        <div class="section-tag">من نحن</div>
+        <h2>قصة موسيقاتي</h2>
+      </div>
+      <p class="about-desc reveal">موسيقاتي هو متجر متخصص في بيع الآلات الموسيقية ومعدات الاستديو الاحترافية، تأسس بشغف حقيقي نحو الموسيقى. نسعى لتقديم أفضل تجربة تسوق لعشاق الموسيقى من خلال منتجات عالية الجودة وفريق محترف يمتلك خبرة واسعة تتجاوز 15 عاماً في المجال الموسيقي.</p>
+      <div class="about-values reveal">
+        <div class="value-item"><i class="fas fa-medal"></i><h4>جودة مضمونة</h4><p>منتجات أصلية 100%</p></div>
+        <div class="value-item"><i class="fas fa-users"></i><h4>فريق خبير</h4><p>موسيقيون محترفون</p></div>
+        <div class="value-item"><i class="fas fa-heart"></i><h4>شغف حقيقي</h4><p>نعشق الموسيقى</p></div>
+        <div class="value-item"><i class="fas fa-shield-alt"></i><h4>ضمان كامل</h4><p>ضمان سنة على الجميع</p></div>
+      </div>
+    </div>
+    <div class="about-visual reveal">
+      <div class="about-img-main">
+        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?q=80&w=900" alt="موسيقاتي">
+      </div>
+      <div class="about-img-float">
+        <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?q=80&w=400" alt="عود">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="section-header reveal" style="text-align:right; margin-bottom:40px;">
+        <div class="section-tag">تواصل معنا</div>
+        <h2>نحن هنا لمساعدتك</h2>
+        <p>فريقنا جاهز للإجابة على جميع استفساراتك</p>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+        <div><h4>اتصل بنا</h4><p>+962 79 000 0000</p></div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+        <div><h4>البريد الإلكتروني</h4><p>info@musiqqati.com</p></div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div><h4>العنوان</h4><p>عمّان، الأردن — شارع المدينة</p></div>
+      </div>
+      <div class="contact-item reveal">
+        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+        <div><h4>ساعات العمل</h4><p>السبت – الخميس: 9ص – 9م</p></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group"><label>الاسم الكامل</label><input type="text" placeholder="محمد أحمد"></div>
+          <div class="form-group"><label>رقم الهاتف</label><input type="tel" placeholder="+962 79 ..."></div>
+        </div>
+        <div class="form-group"><label>البريد الإلكتروني</label><input type="email" placeholder="example@email.com"></div>
+        <div class="form-group">
+          <label>الموضوع</label>
+          <select>
+            <option>استفسار عن منتج</option>
+            <option>طلب دروس موسيقية</option>
+            <option>عرض خاص</option>
+            <option>شكوى أو اقتراح</option>
+            <option>أخرى</option>
+          </select>
+        </div>
+        <div class="form-group"><label>رسالتك</label><textarea placeholder="اكتب رسالتك هنا..."></textarea></div>
+        <button class="submit-btn"><i class="fas fa-paper-plane"></i> إرسال الرسالة</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Social -->
+<div class="social-section reveal">
+  <div class="section-tag" style="justify-content:center; margin-bottom:10px;">تابعنا على</div>
+  <h2 style="font-size:28px; font-weight:900; margin-bottom:6px;">وسائل التواصل الاجتماعي</h2>
+  <div class="social-links">
+    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+    <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+    <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+    <a href="#" class="social-link"><i class="fab fa-snapchat-ghost"></i></a>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo" style="margin-bottom:16px;"><div class="logo-icon">🎵</div>موسيقا<span>تي</span></div>
+      <p>وجهتك الأولى لكل ما يتعلق بالآلات الموسيقية والمعدات الاحترافية. نبيع الشغف قبل المنتج.</p>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <a href="#home">الرئيسية</a>
+      <a href="#products">المنتجات</a>
+      <a href="#gifts">الهدايا</a>
+      <a href="#offers">العروض</a>
+      <a href="#lessons">الدروس</a>
+    </div>
+    <div class="footer-col">
+      <h4>خدماتنا</h4>
+      <a href="#">بيع الآلات</a>
+      <a href="#">دروس موسيقية</a>
+      <a href="#">صيانة وإصلاح</a>
+      <a href="#">توصيل منزلي</a>
+      <a href="#">استشارة مجانية</a>
+    </div>
+    <div class="footer-col">
+      <h4>معلومات</h4>
+      <a href="#about">من نحن</a>
+      <a href="#">سياسة الخصوصية</a>
+      <a href="#">الشروط والأحكام</a>
+      <a href="#">سياسة الإرجاع</a>
+      <a href="#contact">اتصل بنا</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 <span>موسيقاتي</span> — جميع الحقوق محفوظة</p>
+    <p>صُنع بـ ❤️ لعشاق الموسيقى</p>
+  </div>
+</footer>
+
+<script>
+// Header scroll effect
+const header = document.getElementById('mainHeader');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Mobile menu
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// Counter animation
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const duration = 2000;
+  const step = target / (duration / 16);
+  let current = 0;
+  const timer = setInterval(() => {
+    current += step;
+    if (current >= target) { current = target; clearInterval(timer); }
+    el.textContent = Math.floor(current).toLocaleString('ar-EG');
+  }, 16);
+}
+
+const statObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('[data-target]').forEach(el => animateCounter(el));
+      statObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+const statsSection = document.querySelector('.stats-section');
+if (statsSection) statObserver.observe(statsSection);
+
+// Active nav link
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) current = s.id;
+  });
+  document.querySelectorAll('nav a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+</script>
+</body>
+</html>
